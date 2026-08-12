@@ -1,4 +1,4 @@
-# हर्षल एम. माळी — Vastu Architect & Engineer (HM Atelier)
+# हर्षल एम. माळी — Vastu Designer & Engineer
 
 Single-file business website (`index.html`) — no build tools, no dependencies. Marathi-first,
 matching the HM flyer branding (cream background, HM green, deep blue).
@@ -24,11 +24,11 @@ Double-click `index.html`.
 ## Publish on GitHub Pages (same steps as the portfolio site)
 
 ```cmd
-cd C:\Website\harshal-mali-website
+cd C:\HM-Designer-Engineer
 git init
 git add .
-git commit -m "HM Atelier business website"
-git remote add origin https://github.com/<username>/harshal-mali-website.git
+git commit -m "HM  website"
+git remote add origin https://github.com/<username>/HM-Designer-Engineer.git
 git push -u origin main
 ```
 
@@ -40,5 +40,5 @@ Custom domain box unless a real domain has been purchased.)
 ## Contact details used
 
 - Phone / WhatsApp: 84591 41388 (links use +91 country code: `wa.me/918459141388`)
-- Instagram: https://www.instagram.com/harshalm.mali_atelier
+- Instagram: (https://www.instagram.com/harshal_mali_studio)
 "# harshal-mali-website" 
