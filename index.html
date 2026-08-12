@@ -310,23 +310,19 @@
 
   <h3 style="color: var(--blue); font-size: 1.25rem; margin: 40px 0 6px;" data-i18n="h_video">व्हिडिओ वॉकथ्रू</h3>
   <div class="rule"></div>
-  <div class="video-grid">
-    <video controls preload="metadata" playsinline><source src="images/video1.mp4" type="video/mp4"></video>
-    <video controls preload="metadata" playsinline><source src="images/video2.mp4" type="video/mp4"></video>
-    <video controls preload="metadata" playsinline><source src="videos/walkthrough01.mp4" type="video/mp4"></video>
-    <video controls preload="metadata" playsinline><source src="videos/walkthrough02.mp4" type="video/mp4"></video>
-    <video controls preload="metadata" playsinline><source src="videos/walkthrough03.mp4" type="video/mp4"></video>
-    <video controls preload="metadata" playsinline><source src="videos/walkthrough04.mp4" type="video/mp4"></video>
-    <video controls preload="metadata" playsinline><source src="videos/walkthrough05.mp4" type="video/mp4"></video>
+  <div class="video-grid" id="video-container">
   </div>
 
-  <h3 style="color: var(--blue); font-size: 1.25rem; margin: 40px 0 6px;" data-i18n="h_pdf">एलिव्हेशन ड्रॉइंग्स (PDF)</h3>
-  <div class="rule"></div>
-  <p class="sec-sub" data-i18n="pdf_sub">प्रत्येक ड्रॉइंगवर क्लिक करून संपूर्ण PDF पाहा किंवा डाउनलोड करा.</p>
-  <div class="gallery-grid" id="pdf-gallery"></div>
 
   <div style="text-align:center; margin-top: 24px;">
     <a class="btn btn-insta" href="https://www.instagram.com/harshal_mali_studio" target="_blank" rel="noopener" data-i18n="insta_cta">📸 Instagram वर सर्व प्रोजेक्ट्स पाहा</a>
+  </div>
+
+  <!-- Interior Design Section (added by Harshal) -->
+  <h3 style="color: var(--blue); font-size: 1.25rem; margin: 40px 0 6px;" data-i18n="h_interior">इंटीरियर डिझाईन</h3>
+  <div class="rule"></div>
+  <div style="display: flex; justify-content: center; margin-top: 20px;">
+    <img src="images/Interior Design.png" alt="Interior Design" style="max-width: 100%; width: 100%; max-width: 600px; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(43, 43, 35, 0.1);">
   </div>
 </section>
 
@@ -368,39 +364,66 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Build the 3D elevation gallery (work01.jpg ... work18.jpg)
+  // Build the 3D elevation gallery — display PDF with thumbnail image (updated by Harshal)
+  // This section displays the Image Elevation Gallery using thumbnail: pdfs/22.png
+  // Click to view the complete elevation gallery PDF
   const gallery = document.getElementById('gallery');
-  for (let i = 1; i <= 18; i++) {
-    const n = String(i).padStart(2, '0');
-    const a = document.createElement('a');
-    a.href = `images/work${n}.jpg`;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    const img = document.createElement('img');
-    img.src = `images/work${n}.jpg`;
-    img.alt = `3D एलिव्हेशन डिझाईन ${i}`;
-    img.loading = 'lazy';
-    a.appendChild(img);
-    gallery.appendChild(a);
-  }
+  const a = document.createElement('a');
+  a.href = 'pdfs/Image Elevation Gallery.pdf';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.style.display = 'block';
+  a.style.borderRadius = 'var(--radius)';
+  a.style.overflow = 'hidden';
+  a.style.border = '1px solid var(--line)';
+  a.style.background = 'var(--card)';
+  a.style.transition = 'transform 0.15s ease, box-shadow 0.15s ease';
 
-  // Build the elevation drawings PDF gallery (pdfs/plan-02.pdf ... plan-12.pdf)
-  const pdfGallery = document.getElementById('pdf-gallery');
-  for (let i = 2; i <= 12; i++) {
-    const n = String(i).padStart(2, '0');
-    const a = document.createElement('a');
-    a.href = `pdfs/plan-${n}.pdf`;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    const img = document.createElement('img');
-    img.src = `pdfs/thumbs/plan-${n}.jpg`;
-    img.alt = `एलिव्हेशन ड्रॉइंग PDF ${n}`;
-    img.loading = 'lazy';
-    img.style.objectFit = 'contain';
-    img.style.background = '#fff';
-    a.appendChild(img);
-    pdfGallery.appendChild(a);
-  }
+  // Add thumbnail image
+  const img = document.createElement('img');
+  img.src = 'pdfs/22.png';
+  img.alt = '3D Elevation Gallery';
+  img.style.width = '100%';
+  img.style.height = '150px';
+  img.style.objectFit = 'cover';
+  img.style.display = 'block';
+  a.appendChild(img);
+
+  // Add description
+  const desc = document.createElement('div');
+  desc.style.padding = '14px 16px';
+  desc.style.fontWeight = '700';
+  desc.style.color = 'var(--green-dark)';
+  desc.style.fontSize = '0.95rem';
+  desc.textContent = 'Image Elevation Gallery';
+  a.appendChild(desc);
+
+  // Hover effects
+  a.addEventListener('mouseenter', () => { a.style.transform = 'scale(1.03)'; a.style.boxShadow = '0 10px 26px rgba(43, 43, 35, 0.15)'; });
+  a.addEventListener('mouseleave', () => { a.style.transform = 'scale(1)'; a.style.boxShadow = 'none'; });
+
+  gallery.appendChild(a);
+
+  // Populate videos from videos folder (updated by Harshal)
+  // This section dynamically loads only the new project videos from the videos directory
+  // Removed old placeholder videos from images folder (video1.mp4, video2.mp4)
+  const videoContainer = document.getElementById('video-container');
+  const videos = [
+    'CREATE_VIDEO (online-video-cutter.com).mp4',
+    'THIS_IS_HOUSE_SAME_HOUS_I_WAN (online-video-cutter.com).mp4'
+  ];
+  videos.forEach(video => {
+    const videoEl = document.createElement('video');
+    videoEl.controls = true;
+    videoEl.preload = 'metadata';
+    videoEl.playsinline = true;
+    const source = document.createElement('source');
+    source.src = `videos/${video}`;
+    source.type = 'video/mp4';
+    videoEl.appendChild(source);
+    videoContainer.appendChild(videoEl);
+  });
+
 
   // ---------------- Language support (Marathi default · Hindi · English) ----------------
   const I18N = {
