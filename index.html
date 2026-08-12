@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हर्षल एम. माळी — डिझायनर अँड इंजिनियर</title>
+<meta name="description" content="हर्षल एम. माळी — डिझायनर अँड इंजिनियर. 2D/3D फ्लोर प्लॅनिंग, एलिव्हेशन डिझाईन, इंटीरियर, 16 दिशा वास्तु तपासणी आणि संपूर्ण बांधकाम देखरेख.">
+<style>
+  :root {
+    --bg: #f6efe3;           /* warm cream like the flyer */
+    --bg-soft: #efe5d2;
+    --card: #ffffff;
+    --line: #dfd2b8;
+    --text: #2b2b23;
+    --muted: #6f6a58;
+    --green: #2e7d4f;        /* HM logo green */
+    --green-dark: #1f5c39;
+    --blue: #1a2f7a;         /* flyer deep blue */
+    --gold: #b8912f;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  a { color: var(--green); text-decoration: none; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246, 239, 227, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--green-dark); font-size: 1.05rem; }
+  .brand .logo {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--green); color: #fff; display: grid; place-items: center;
+    font-weight: 800; font-size: 1rem; letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+  .nav-links a:hover { color: var(--green-dark); }
+
+  /* ---------- Hero ---------- */
+  header {
+    max-width: 1080px; margin: 0 auto; padding: 70px 24px 50px;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center;
+  }
+  .mantra {
+    color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; font-size: 1rem;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 8px; color: var(--blue); }
+  .subtitle { font-size: 1.2rem; color: var(--green-dark); font-weight: 700; margin-bottom: 14px; }
+  .intro { color: var(--muted); margin-bottom: 26px; max-width: 520px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.97rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); text-decoration: none; }
+  .btn-whatsapp { background: #25d366; color: #fff; }
+  .btn-whatsapp:hover { box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4); }
+  .btn-call { background: var(--blue); color: #fff; }
+  .btn-call:hover { box-shadow: 0 8px 22px rgba(26, 47, 122, 0.35); }
+  .btn-insta {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+  }
+
+  .hero-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; text-align: center; box-shadow: 0 14px 40px rgba(43, 43, 35, 0.08);
+  }
+  .hero-card .big-logo {
+    width: 92px; height: 92px; margin: 0 auto 14px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    display: grid; place-items: center; color: #fff; font-size: 2rem; font-weight: 800;
+  }
+  .hero-card h3 { color: var(--blue); font-size: 1.25rem; }
+  .hero-card p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+  .hero-card .phone {
+    display: block; margin-top: 14px; font-size: 1.45rem; font-weight: 800; color: var(--green-dark);
+    letter-spacing: 1px;
+  }
+
+  /* ---------- Sections ---------- */
+  section { max-width: 1080px; margin: 0 auto; padding: 54px 24px; }
+  .sec-title { font-size: 1.7rem; color: var(--blue); margin-bottom: 6px; }
+  .rule { height: 3px; width: 64px; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 2px; margin: 12px 0 28px; }
+  .sec-sub { color: var(--muted); margin-bottom: 8px; max-width: 700px; }
+
+  /* services */
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .svc {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; display: flex; gap: 14px; align-items: flex-start;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .svc:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(43, 43, 35, 0.1); }
+  .svc .ico {
+    flex: 0 0 44px; height: 44px; border-radius: 10px; display: grid; place-items: center;
+    background: rgba(46, 125, 79, 0.12); color: var(--green-dark); font-size: 1.3rem;
+  }
+  .svc h3 { font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+  .svc p { color: var(--muted); font-size: 0.9rem; }
+
+  /* why us */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .why {
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; text-align: center;
+  }
+  .why b { display: block; color: var(--green-dark); font-size: 1.05rem; margin-bottom: 6px; }
+  .why span { color: var(--muted); font-size: 0.9rem; }
+
+  /* portfolio */
+  .folio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .folio {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .folio .thumb {
+    height: 180px; display: grid; place-items: center;
+    background: repeating-linear-gradient(45deg, #eee6d4, #eee6d4 12px, #f4ecdc 12px, #f4ecdc 24px);
+    color: var(--muted); font-size: 0.9rem; text-align: center; padding: 12px;
+  }
+  .folio .thumb img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .folio .cap { padding: 14px 16px; font-weight: 700; color: var(--text); font-size: 0.95rem; }
+  .folio .cap small { display: block; font-weight: 400; color: var(--muted); }
+
+  /* full render gallery */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .gallery-grid a {
+    display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+    background: #fff; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gallery-grid a:hover { transform: scale(1.03); box-shadow: 0 10px 26px rgba(43, 43, 35, 0.15); }
+  .gallery-grid img { width: 100%; height: 150px; object-fit: cover; display: block; }
+
+  /* videos */
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .video-grid video {
+    width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: #000;
+  }
+
+  /* contact */
+  .contact-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 36px; text-align: center; box-shadow: 0 14px 40px rgba(43, 43, 35, 0.07);
+  }
+  .contact-card h3 { color: var(--blue); font-size: 1.3rem; margin-bottom: 6px; }
+  .contact-card p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 24px; text-align: center;
+    color: var(--muted); font-size: 0.85rem; background: var(--bg-soft);
+  }
+  footer .mantra-foot { color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+
+  /* floating WhatsApp button */
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25d366; color: #fff; display: grid; place-items: center;
+    font-size: 1.7rem; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
+  }
+  .wa-float:hover { text-decoration: none; transform: scale(1.06); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* language switcher in nav */
+  .lang-switch {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    margin-left: 6px; vertical-align: middle;
+  }
+  .lang-switch button {
+    border: 0; background: transparent; color: var(--muted); font-size: 0.82rem; font-weight: 700;
+    padding: 5px 12px; cursor: pointer; font-family: inherit;
+  }
+  .lang-switch button + button { border-left: 1px solid var(--line); }
+  .lang-switch button.active { background: var(--green); color: #fff; }
+
+  /* first-visit language popup */
+  .lang-modal-overlay {
+    position: fixed; inset: 0; background: rgba(43, 43, 35, 0.55); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .lang-modal-overlay.show { display: flex; }
+  .lang-modal {
+    background: var(--card); border-radius: var(--radius); padding: 34px 30px; max-width: 420px;
+    width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  }
+  .lang-modal .hm {
+    width: 56px; height: 56px; border-radius: 14px; margin: 0 auto 14px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.3rem;
+  }
+  .lang-modal h3 { color: var(--blue); font-size: 1.2rem; margin-bottom: 4px; }
+  .lang-modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+  .lang-modal .choices { display: grid; gap: 10px; }
+  .lang-modal .choices button {
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    font-size: 1.05rem; font-weight: 700; padding: 13px; border-radius: 10px;
+    cursor: pointer; font-family: inherit; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .lang-modal .choices button:hover { border-color: var(--green); background: #fff; }
+
+  @media (max-width: 820px) {
+    header { grid-template-columns: 1fr; padding-top: 44px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="logo">HM</span> <span data-i18n="name">हर्षल एम. माळी</span></div>
+    <div class="nav-links">
+      <a href="#services" data-i18n="nav_services">सेवा</a>
+      <a href="#why" data-i18n="nav_features">आमची वैशिष्ट्ये</a>
+      <a href="#portfolio" data-i18n="nav_projects">प्रोजेक्ट्स</a>
+      <a href="#contact" data-i18n="nav_contact">संपर्क</a>
+      <span class="lang-switch">
+        <button type="button" data-setlang="mr" class="active">मराठी</button><button type="button" data-setlang="hi">हिंदी</button><button type="button" data-setlang="en">EN</button>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div>
+    <div class="mantra">|| नमः शांताय तेजसे ||</div>
+    <h1 data-i18n="name">हर्षल एम. माळी</h1>
+    <div class="subtitle" data-i18n="tagline">डिझायनर अँड इंजिनियर</div>
+    <p class="intro" data-i18n="intro">
+      तुमच्या स्वप्नातील घराचे नियोजन — 2D/3D प्लॅनिंग, एलिव्हेशन आणि इंटीरियर डिझाईनपासून
+      16 दिशा वास्तु तपासणीपर्यंत, सर्व सेवा एकाच ठिकाणी. सॅंक्शन प्लॅन व सरकारी मंजुरीसाठी
+      संपूर्ण मदत, दर्जेदार मटेरियलचे मार्गदर्शन आणि बजेटमध्ये बसणारे पारदर्शक अंदाजपत्रक.
+      पायापासून पूर्णत्वापर्यंत प्रत्येक प्रोजेक्टची वैयक्तिक देखरेख — वेळेत आणि विश्वासाने.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-whatsapp" href="https://wa.me/918459141388?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%98%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%A8%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87" target="_blank" rel="noopener" data-i18n="btn_whatsapp">WhatsApp करा</a>
+      <a class="btn btn-call" href="tel:+918459141388" data-i18n="btn_call">कॉल करा</a>
+      <a class="btn btn-insta" href="https://www.instagram.com/harshal_mali_studio" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img src="images/hm-designer-engineer.jpg" alt="HM — Designer &amp; Engineer"
+         style="width: 100%; max-width: 320px; border-radius: 12px; margin-bottom: 14px;">
+    <h3 data-i18n="tagline">डिझायनर अँड इंजिनियर</h3>
+    <p data-i18n="hero_sub">प्लॅनिंग · डिझाईन · वास्तु सल्ला · बांधकाम देखरेख</p>
+    <a class="phone" href="tel:+918459141388">+91 84591 41388</a>
+  </div>
+</header>
+
+<section id="services" class="reveal">
+  <h2 class="sec-title" data-i18n="sec_services">मुख्य सेवा</h2>
+  <div class="rule"></div>
+  <div class="svc-grid">
+    <div class="svc"><div class="ico">📐</div><div><h3 data-i18n="svc1_t">2D फ्लोर प्लॅनिंग</h3><p data-i18n="svc1_d">जागेचा पुरेपूर उपयोग करणारे अचूक व मंजुरी-योग्य फ्लोर प्लॅन.</p></div></div>
+    <div class="svc"><div class="ico">🏠</div><div><h3 data-i18n="svc2_t">3D प्लॅनिंग आणि व्हिज्युअलायझेशन</h3><p data-i18n="svc2_d">बांधकामापूर्वीच तुमचे घर 3D मध्ये पाहा — प्रत्येक कोपरा स्पष्ट.</p></div></div>
+    <div class="svc"><div class="ico">🏛️</div><div><h3 data-i18n="svc3_t">बिल्डिंग एलिव्हेशन डिझाईन</h3><p data-i18n="svc3_d">आधुनिक व आकर्षक फ्रंट एलिव्हेशन — घराला वेगळी ओळख.</p></div></div>
+    <div class="svc"><div class="ico">🛋️</div><div><h3 data-i18n="svc4_t">इंटीरियर डिझाईन</h3><p data-i18n="svc4_d">सुंदर, सोयीस्कर आणि बजेटमध्ये बसणारे इंटीरियर नियोजन.</p></div></div>
+    <div class="svc"><div class="ico">🧭</div><div><h3 data-i18n="svc5_t">16 दिशा वास्तु तपासणी आणि सल्ला</h3><p data-i18n="svc5_d">शास्त्रशुद्ध 16 दिशा वास्तु परीक्षण व सविस्तर मार्गदर्शन.</p></div></div>
+    <div class="svc"><div class="ico">👷</div><div><h3 data-i18n="svc6_t">संपूर्ण बांधकाम देखरेख</h3><p data-i18n="svc6_d">पायापासून पूर्णत्वापर्यंत — दर्जा आणि वेळेचे काटेकोर नियोजन.</p></div></div>
+    <div class="svc"><div class="ico">🕉️</div><div><h3 data-i18n="svc7_t">वास्तु दोष निवारण</h3><p data-i18n="svc7_d">अस्तित्वातील घरातील वास्तु दोषांवर व्यावहारिक उपाय.</p></div></div>
+  </div>
+</section>
+
+<section id="why" class="reveal">
+  <h2 class="sec-title" data-i18n="sec_why">आमची वैशिष्ट्ये</h2>
+  <div class="rule"></div>
+  <div class="why-grid">
+    <div class="why"><b data-i18n="why1_t">वास्तु + इंजिनियरिंग</b><span data-i18n="why1_d">शास्त्र आणि तंत्रज्ञान यांचा समतोल</span></div>
+    <div class="why"><b data-i18n="why2_t">मंजुरी-योग्य प्लॅन</b><span data-i18n="why2_d">सॅंक्शन प्लॅन व सरकारी मंजुरीसाठी मदत</span></div>
+    <div class="why"><b data-i18n="why3_t">एकाच ठिकाणी सर्व</b><span data-i18n="why3_d">प्लॅनिंगपासून बांधकाम पूर्ण होईपर्यंत</span></div>
+    <div class="why"><b data-i18n="why4_t">वैयक्तिक लक्ष</b><span data-i18n="why4_d">प्रत्येक प्रोजेक्टला स्वतः देखरेख</span></div>
+  </div>
+</section>
+
+<section id="portfolio" class="reveal">
+  <h2 class="sec-title" data-i18n="sec_projects">निवडक प्रोजेक्ट्स</h2>
+  <div class="rule"></div>
+  <p class="sec-sub" data-i18n="proj_sub">आणखी प्रोजेक्ट्स आणि नियमित अपडेट्ससाठी Instagram ला भेट द्या.</p>
+  <div class="folio-grid">
+    <div class="folio"><a href="images/render.jpg" target="_blank"><div class="thumb"><img src="images/render.jpg" alt="निवासी बंगला 3D रेंडर" loading="lazy"></div></a><div class="cap"><span data-i18n="cap1_t">निवासी बंगला — 3D रेंडर</span><small data-i18n="cap1_s">डिझाईन + व्हिज्युअलायझेशन</small></div></div>
+    <div class="folio"><a href="images/floorplan.jpg" target="_blank"><div class="thumb"><img src="images/floorplan.jpg" alt="2D फ्लोर प्लॅन" loading="lazy"></div></a><div class="cap"><span data-i18n="cap2_t">2D फ्लोर प्लॅन</span><small data-i18n="cap2_s">वास्तुनुसार नियोजन</small></div></div>
+    <div class="folio"><a href="images/interior3d.jpg" target="_blank"><div class="thumb"><img src="images/interior3d.jpg" alt="3D इंटीरियर व्ह्यू" loading="lazy"></div></a><div class="cap"><span data-i18n="cap3_t">3D इंटीरियर व्ह्यू</span><small data-i18n="cap3_s">संपूर्ण घराचे आयसोमेट्रिक दृश्य</small></div></div>
+    <div class="folio"><a href="images/structural.jpg" target="_blank"><div class="thumb"><img src="images/structural.jpg" alt="स्ट्रक्चरल कॉलम लेआउट" loading="lazy"></div></a><div class="cap"><span data-i18n="cap4_t">स्ट्रक्चरल कॉलम लेआउट</span><small data-i18n="cap4_s">इंजिनियरिंग ड्रॉइंग</small></div></div>
+    <div class="folio"><a href="images/sanctionplan.jpg" target="_blank"><div class="thumb"><img src="images/sanctionplan.jpg" alt="सॅंक्शन प्लॅन" loading="lazy"></div></a><div class="cap"><span data-i18n="cap5_t">सॅंक्शन प्लॅन</span><small><span data-i18n="cap5_s">सरकारी मंजुरीसाठी ड्रॉइंग</span> · <a href="images/sanction-plan.pdf" target="_blank" rel="noopener" data-i18n="pdf_link">PDF पाहा ⬇</a></small></div></div>
+    <div class="folio"><a href="images/elevation.jpg" target="_blank"><div class="thumb"><img src="images/elevation.jpg" alt="बिल्डिंग एलिव्हेशन" loading="lazy"></div></a><div class="cap"><span data-i18n="cap6_t">बिल्डिंग एलिव्हेशन</span><small data-i18n="cap6_s">फ्रंट एलिव्हेशन डिझाईन</small></div></div>
+  </div>
+
+  <h3 style="color: var(--blue); font-size: 1.25rem; margin: 40px 0 6px;" data-i18n="h_3d">3D एलिव्हेशन डिझाईन्स</h3>
+  <div class="rule"></div>
+  <div class="gallery-grid" id="gallery"></div>
+
+  <h3 style="color: var(--blue); font-size: 1.25rem; margin: 40px 0 6px;" data-i18n="h_video">व्हिडिओ वॉकथ्रू</h3>
+  <div class="rule"></div>
+  <div class="video-grid">
+    <video controls preload="metadata" playsinline><source src="images/video1.mp4" type="video/mp4"></video>
+    <video controls preload="metadata" playsinline><source src="images/video2.mp4" type="video/mp4"></video>
+    <video controls preload="metadata" playsinline><source src="videos/walkthrough01.mp4" type="video/mp4"></video>
+    <video controls preload="metadata" playsinline><source src="videos/walkthrough02.mp4" type="video/mp4"></video>
+    <video controls preload="metadata" playsinline><source src="videos/walkthrough03.mp4" type="video/mp4"></video>
+    <video controls preload="metadata" playsinline><source src="videos/walkthrough04.mp4" type="video/mp4"></video>
+    <video controls preload="metadata" playsinline><source src="videos/walkthrough05.mp4" type="video/mp4"></video>
+  </div>
+
+  <h3 style="color: var(--blue); font-size: 1.25rem; margin: 40px 0 6px;" data-i18n="h_pdf">एलिव्हेशन ड्रॉइंग्स (PDF)</h3>
+  <div class="rule"></div>
+  <p class="sec-sub" data-i18n="pdf_sub">प्रत्येक ड्रॉइंगवर क्लिक करून संपूर्ण PDF पाहा किंवा डाउनलोड करा.</p>
+  <div class="gallery-grid" id="pdf-gallery"></div>
+
+  <div style="text-align:center; margin-top: 24px;">
+    <a class="btn btn-insta" href="https://www.instagram.com/harshal_mali_studio" target="_blank" rel="noopener" data-i18n="insta_cta">📸 Instagram वर सर्व प्रोजेक्ट्स पाहा</a>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2 class="sec-title" data-i18n="sec_contact">संपर्क करा</h2>
+  <div class="rule"></div>
+  <div class="contact-card">
+    <h3 data-i18n="contact_h">तुमच्या घराच्या नियोजनाबद्दल मोफत चर्चा करा</h3>
+    <p data-i18n="contact_p">प्लॅन, एलिव्हेशन, इंटीरियर किंवा वास्तु सल्ला — कोणत्याही कामासाठी आजच संपर्क करा.</p>
+    <div class="contact-links">
+      <a class="btn btn-whatsapp" href="https://wa.me/918459141388" target="_blank" rel="noopener">💬 WhatsApp: +91 84591 41388</a>
+      <a class="btn btn-call" href="tel:+918459141388">📞 +91 84591 41388</a>
+      <a class="btn btn-insta" href="https://www.instagram.com/harshal_mali_studio" target="_blank" rel="noopener">Instagram: @harshal_mali_studio</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="mantra-foot">|| नमः शांताय तेजसे ||</div>
+  © <span id="year"></span> <span data-i18n="name">हर्षल एम. माळी</span> — <span data-i18n="tagline">डिझायनर अँड इंजिनियर</span>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918459141388" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<!-- First-visit language selection popup -->
+<div class="lang-modal-overlay" id="langModal">
+  <div class="lang-modal">
+    <div class="hm">HM</div>
+    <h3>भाषा निवडा · भाषा चुनें · Choose Language</h3>
+    <p>तुमची भाषा निवडा / अपनी भाषा चुनें / Select your language</p>
+    <div class="choices">
+      <button type="button" data-setlang="mr">मराठी</button>
+      <button type="button" data-setlang="hi">हिंदी</button>
+      <button type="button" data-setlang="en">English</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Build the 3D elevation gallery (work01.jpg ... work18.jpg)
+  const gallery = document.getElementById('gallery');
+  for (let i = 1; i <= 18; i++) {
+    const n = String(i).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = `images/work${n}.jpg`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const img = document.createElement('img');
+    img.src = `images/work${n}.jpg`;
+    img.alt = `3D एलिव्हेशन डिझाईन ${i}`;
+    img.loading = 'lazy';
+    a.appendChild(img);
+    gallery.appendChild(a);
+  }
+
+  // Build the elevation drawings PDF gallery (pdfs/plan-02.pdf ... plan-12.pdf)
+  const pdfGallery = document.getElementById('pdf-gallery');
+  for (let i = 2; i <= 12; i++) {
+    const n = String(i).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = `pdfs/plan-${n}.pdf`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const img = document.createElement('img');
+    img.src = `pdfs/thumbs/plan-${n}.jpg`;
+    img.alt = `एलिव्हेशन ड्रॉइंग PDF ${n}`;
+    img.loading = 'lazy';
+    img.style.objectFit = 'contain';
+    img.style.background = '#fff';
+    a.appendChild(img);
+    pdfGallery.appendChild(a);
+  }
+
+  // ---------------- Language support (Marathi default · Hindi · English) ----------------
+  const I18N = {
+    mr: {
+      name: 'हर्षल एम. माळी',
+      nav_services: 'सेवा', nav_features: 'आमची वैशिष्ट्ये', nav_projects: 'प्रोजेक्ट्स', nav_contact: 'संपर्क',
+      tagline: 'डिझायनर अँड इंजिनियर',
+      intro: 'तुमच्या स्वप्नातील घराचे नियोजन — 2D/3D प्लॅनिंग, एलिव्हेशन आणि इंटीरियर डिझाईनपासून 16 दिशा वास्तु तपासणीपर्यंत, सर्व सेवा एकाच ठिकाणी. सॅंक्शन प्लॅन व सरकारी मंजुरीसाठी संपूर्ण मदत, दर्जेदार मटेरियलचे मार्गदर्शन आणि बजेटमध्ये बसणारे पारदर्शक अंदाजपत्रक. पायापासून पूर्णत्वापर्यंत प्रत्येक प्रोजेक्टची वैयक्तिक देखरेख — वेळेत आणि विश्वासाने.',
+      btn_whatsapp: 'WhatsApp करा', btn_call: 'कॉल करा',
+      hero_sub: 'प्लॅनिंग · डिझाईन · वास्तु सल्ला · बांधकाम देखरेख',
+      sec_services: 'मुख्य सेवा',
+      svc1_t: '2D फ्लोर प्लॅनिंग', svc1_d: 'जागेचा पुरेपूर उपयोग करणारे अचूक व मंजुरी-योग्य फ्लोर प्लॅन.',
+      svc2_t: '3D प्लॅनिंग आणि व्हिज्युअलायझेशन', svc2_d: 'बांधकामापूर्वीच तुमचे घर 3D मध्ये पाहा — प्रत्येक कोपरा स्पष्ट.',
+      svc3_t: 'बिल्डिंग एलिव्हेशन डिझाईन', svc3_d: 'आधुनिक व आकर्षक फ्रंट एलिव्हेशन — घराला वेगळी ओळख.',
+      svc4_t: 'इंटीरियर डिझाईन', svc4_d: 'सुंदर, सोयीस्कर आणि बजेटमध्ये बसणारे इंटीरियर नियोजन.',
+      svc5_t: '16 दिशा वास्तु तपासणी आणि सल्ला', svc5_d: 'शास्त्रशुद्ध 16 दिशा वास्तु परीक्षण व सविस्तर मार्गदर्शन.',
+      svc6_t: 'संपूर्ण बांधकाम देखरेख', svc6_d: 'पायापासून पूर्णत्वापर्यंत — दर्जा आणि वेळेचे काटेकोर नियोजन.',
+      svc7_t: 'वास्तु दोष निवारण', svc7_d: 'अस्तित्वातील घरातील वास्तु दोषांवर व्यावहारिक उपाय.',
+      sec_why: 'आमची वैशिष्ट्ये',
+      why1_t: 'वास्तु + इंजिनियरिंग', why1_d: 'शास्त्र आणि तंत्रज्ञान यांचा समतोल',
+      why2_t: 'मंजुरी-योग्य प्लॅन', why2_d: 'सॅंक्शन प्लॅन व सरकारी मंजुरीसाठी मदत',
+      why3_t: 'एकाच ठिकाणी सर्व', why3_d: 'प्लॅनिंगपासून बांधकाम पूर्ण होईपर्यंत',
+      why4_t: 'वैयक्तिक लक्ष', why4_d: 'प्रत्येक प्रोजेक्टला स्वतः देखरेख',
+      sec_projects: 'निवडक प्रोजेक्ट्स',
+      proj_sub: 'आणखी प्रोजेक्ट्स आणि नियमित अपडेट्ससाठी Instagram ला भेट द्या.',
+      cap1_t: 'निवासी बंगला — 3D रेंडर', cap1_s: 'डिझाईन + व्हिज्युअलायझेशन',
+      cap2_t: '2D फ्लोर प्लॅन', cap2_s: 'वास्तुनुसार नियोजन',
+      cap3_t: '3D इंटीरियर व्ह्यू', cap3_s: 'संपूर्ण घराचे आयसोमेट्रिक दृश्य',
+      cap4_t: 'स्ट्रक्चरल कॉलम लेआउट', cap4_s: 'इंजिनियरिंग ड्रॉइंग',
+      cap5_t: 'सॅंक्शन प्लॅन', cap5_s: 'सरकारी मंजुरीसाठी ड्रॉइंग', pdf_link: 'PDF पाहा ⬇',
+      cap6_t: 'बिल्डिंग एलिव्हेशन', cap6_s: 'फ्रंट एलिव्हेशन डिझाईन',
+      h_3d: '3D एलिव्हेशन डिझाईन्स', h_video: 'व्हिडिओ वॉकथ्रू',
+      h_pdf: 'एलिव्हेशन ड्रॉइंग्स (PDF)',
+      pdf_sub: 'प्रत्येक ड्रॉइंगवर क्लिक करून संपूर्ण PDF पाहा किंवा डाउनलोड करा.',
+      insta_cta: '📸 Instagram वर सर्व प्रोजेक्ट्स पाहा',
+      sec_contact: 'संपर्क करा',
+      contact_h: 'तुमच्या घराच्या नियोजनाबद्दल मोफत चर्चा करा',
+      contact_p: 'प्लॅन, एलिव्हेशन, इंटीरियर किंवा वास्तु सल्ला — कोणत्याही कामासाठी आजच संपर्क करा.',
+    },
+    hi: {
+      name: 'हर्षल एम. माळी',
+      nav_services: 'सेवाएँ', nav_features: 'हमारी विशेषताएँ', nav_projects: 'प्रोजेक्ट्स', nav_contact: 'संपर्क',
+      tagline: 'डिज़ाइनर एंड इंजीनियर',
+      intro: 'आपके सपनों के घर की योजना — 2D/3D प्लानिंग, एलिवेशन और इंटीरियर डिज़ाइन से लेकर 16 दिशा वास्तु जाँच तक, सभी सेवाएँ एक ही जगह। सैंक्शन प्लान और सरकारी स्वीकृति में पूरी मदद, अच्छी सामग्री का मार्गदर्शन और बजट में फिट पारदर्शी अनुमान। नींव से पूर्णता तक हर प्रोजेक्ट की व्यक्तिगत देखरेख — समय पर और भरोसे के साथ।',
+      btn_whatsapp: 'WhatsApp करें', btn_call: 'कॉल करें',
+      hero_sub: 'प्लानिंग · डिज़ाइन · वास्तु सलाह · निर्माण देखरेख',
+      sec_services: 'मुख्य सेवाएँ',
+      svc1_t: '2D फ्लोर प्लानिंग', svc1_d: 'जगह का पूरा उपयोग करने वाले सटीक और स्वीकृति-योग्य फ्लोर प्लान।',
+      svc2_t: '3D प्लानिंग और विज़ुअलाइज़ेशन', svc2_d: 'निर्माण से पहले ही अपना घर 3D में देखें — हर कोना स्पष्ट।',
+      svc3_t: 'बिल्डिंग एलिवेशन डिज़ाइन', svc3_d: 'आधुनिक और आकर्षक फ्रंट एलिवेशन — घर को अलग पहचान।',
+      svc4_t: 'इंटीरियर डिज़ाइन', svc4_d: 'सुंदर, सुविधाजनक और बजट में फिट होने वाली इंटीरियर योजना।',
+      svc5_t: '16 दिशा वास्तु जाँच और सलाह', svc5_d: 'शास्त्रसम्मत 16 दिशा वास्तु परीक्षण और विस्तृत मार्गदर्शन।',
+      svc6_t: 'संपूर्ण निर्माण देखरेख', svc6_d: 'नींव से पूर्णता तक — गुणवत्ता और समय की सटीक योजना।',
+      svc7_t: 'वास्तु दोष निवारण', svc7_d: 'मौजूदा घर के वास्तु दोषों पर व्यावहारिक उपाय।',
+      sec_why: 'हमारी विशेषताएँ',
+      why1_t: 'वास्तु + इंजीनियरिंग', why1_d: 'शास्त्र और तकनीक का संतुलन',
+      why2_t: 'स्वीकृति-योग्य प्लान', why2_d: 'सैंक्शन प्लान और सरकारी स्वीकृति में मदद',
+      why3_t: 'एक ही जगह सब कुछ', why3_d: 'प्लानिंग से निर्माण पूर्ण होने तक',
+      why4_t: 'व्यक्तिगत ध्यान', why4_d: 'हर प्रोजेक्ट की स्वयं देखरेख',
+      sec_projects: 'चुनिंदा प्रोजेक्ट्स',
+      proj_sub: 'और प्रोजेक्ट्स तथा नियमित अपडेट के लिए Instagram देखें।',
+      cap1_t: 'आवासीय बंगला — 3D रेंडर', cap1_s: 'डिज़ाइन + विज़ुअलाइज़ेशन',
+      cap2_t: '2D फ्लोर प्लान', cap2_s: 'वास्तु अनुसार योजना',
+      cap3_t: '3D इंटीरियर व्यू', cap3_s: 'पूरे घर का आइसोमेट्रिक दृश्य',
+      cap4_t: 'स्ट्रक्चरल कॉलम लेआउट', cap4_s: 'इंजीनियरिंग ड्रॉइंग',
+      cap5_t: 'सैंक्शन प्लान', cap5_s: 'सरकारी स्वीकृति हेतु ड्रॉइंग', pdf_link: 'PDF देखें ⬇',
+      cap6_t: 'बिल्डिंग एलिवेशन', cap6_s: 'फ्रंट एलिवेशन डिज़ाइन',
+      h_3d: '3D एलिवेशन डिज़ाइन्स', h_video: 'वीडियो वॉकथ्रू',
+      h_pdf: 'एलिवेशन ड्रॉइंग्स (PDF)',
+      pdf_sub: 'प्रत्येक ड्रॉइंग पर क्लिक करके पूरा PDF देखें या डाउनलोड करें।',
+      insta_cta: '📸 Instagram पर सभी प्रोजेक्ट्स देखें',
+      sec_contact: 'संपर्क करें',
+      contact_h: 'अपने घर की योजना पर मुफ़्त चर्चा करें',
+      contact_p: 'प्लान, एलिवेशन, इंटीरियर या वास्तु सलाह — किसी भी काम के लिए आज ही संपर्क करें।',
+    },
+    en: {
+      name: 'Harshal M. Mali',
+      nav_services: 'Services', nav_features: 'Why Us', nav_projects: 'Projects', nav_contact: 'Contact',
+      tagline: 'Designer & Engineer',
+      intro: 'Planning your dream home — from 2D/3D planning, elevation and interior design to 16-direction Vastu analysis, all services in one place. Full support with sanction plans and government approvals, quality material guidance, and transparent budget-friendly estimates. Every project personally supervised from foundation to finish — on time, with complete construction supervision.',
+      btn_whatsapp: 'WhatsApp Us', btn_call: 'Call Now',
+      hero_sub: 'Planning · Design · Vastu Consultation · Construction Supervision',
+      sec_services: 'Our Services',
+      svc1_t: '2D Floor Planning', svc1_d: 'Accurate, approval-ready floor plans that make the most of your space.',
+      svc2_t: '3D Planning & Visualization', svc2_d: 'See your home in 3D before construction begins — every corner clear.',
+      svc3_t: 'Building Elevation Design', svc3_d: 'Modern, attractive front elevations that give your home its own identity.',
+      svc4_t: 'Interior Design', svc4_d: 'Beautiful, practical interior planning that fits your budget.',
+      svc5_t: '16-Direction Vastu Analysis & Consultation', svc5_d: 'Systematic 16-direction Vastu examination with detailed guidance.',
+      svc6_t: 'Complete Construction Supervision', svc6_d: 'From foundation to finish — strict planning for quality and time.',
+      svc7_t: 'Vastu Dosh Remediation', svc7_d: 'Practical remedies for Vastu defects in existing homes.',
+      sec_why: 'Why Choose Us',
+      why1_t: 'Vastu + Engineering', why1_d: 'A balance of tradition and technology',
+      why2_t: 'Approval-Ready Plans', why2_d: 'Help with sanction plans and government approvals',
+      why3_t: 'Everything In One Place', why3_d: 'From planning until construction is complete',
+      why4_t: 'Personal Attention', why4_d: 'Personally supervised, every single project',
+      sec_projects: 'Selected Projects',
+      proj_sub: 'Visit Instagram for more projects and regular updates.',
+      cap1_t: 'Residential Bungalow — 3D Render', cap1_s: 'Design + Visualization',
+      cap2_t: '2D Floor Plan', cap2_s: 'Vastu-compliant planning',
+      cap3_t: '3D Interior View', cap3_s: 'Isometric view of the full home',
+      cap4_t: 'Structural Column Layout', cap4_s: 'Engineering drawing',
+      cap5_t: 'Sanction Plan', cap5_s: 'Drawing for government approval', pdf_link: 'View PDF ⬇',
+      cap6_t: 'Building Elevation', cap6_s: 'Front elevation design',
+      h_3d: '3D Elevation Designs', h_video: 'Video Walkthroughs',
+      h_pdf: 'Elevation Drawings (PDF)',
+      pdf_sub: 'Click any drawing to view or download the full PDF.',
+      insta_cta: '📸 See all projects on Instagram',
+      sec_contact: 'Get In Touch',
+      contact_h: 'Discuss your home plans with us — free consultation',
+      contact_p: 'Plans, elevations, interiors or Vastu advice — contact us today for any requirement.',
+    },
+  };
+
+  function applyLang(lang) {
+    const dict = I18N[lang] || I18N.mr;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('[data-setlang]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-setlang') === lang);
+    });
+    try { localStorage.setItem('hm-lang', lang); } catch (e) { /* private mode */ }
+  }
+
+  // Wire up all language buttons (nav switcher + popup)
+  document.querySelectorAll('[data-setlang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLang(btn.getAttribute('data-setlang'));
+      document.getElementById('langModal').classList.remove('show');
+    });
+  });
+
+  // First visit: show the language popup; afterwards remember the choice
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('hm-lang'); } catch (e) { /* private mode */ }
+  if (savedLang && I18N[savedLang]) {
+    applyLang(savedLang);
+  } else {
+    document.getElementById('langModal').classList.add('show');
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
